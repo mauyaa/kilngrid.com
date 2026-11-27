@@ -33,6 +33,7 @@
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -240,6 +241,28 @@ h1 .soft{color:var(--faint)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .after a{display:inline-flex;align-items:center;font-size:13px;color:var(--ink);font-weight:500;text-decoration:none}
 .after a:hover{text-decoration:underline}
+
+/* phones: compact chrome, same 44px+ targets */
+.seg .short{display:none}
+@media (max-width:600px){
+  .mark{width:20px;height:20px}
+  .brand .word{font-size:18px}
+  h1{font-size:clamp(30px,9.2vw,44px)}
+  #home{padding-top:4px}
+  .field{margin-top:16px;padding:4px 4px 4px 18px}
+  .field input{padding:11px 0}
+  .hint-ph{left:18px}
+  .field .go{min-height:44px;padding:0 16px;font-size:15px}
+  .stage-box{padding:clamp(14px,3vh,28px) 0 4px;gap:10px}
+  .seg{padding:3px}
+  .seg button{min-height:42px;padding:0 16px;font-size:14px}
+  .seg .long{display:none}.seg .short{display:inline}
+}
+@media (max-width:600px) and (pointer:coarse){.seg button{min-height:44px}}
+@media (max-height:640px) and (max-width:600px){
+  h1{font-size:clamp(28px,8.4vw,38px)}
+  .field{margin-top:12px}
+}
 /* ---------- MAKE ---------- */
 #make{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .mk{position:relative;width:1040px;height:640px;flex:none;transform-origin:center;display:flex;flex-direction:column;align-items:center}
@@ -316,13 +339,7 @@ h1 .soft{color:var(--faint)}
 .mk.narrow .linkbar .url{font-size:14px}
 
 
-@media (max-width:600px){
-  .field{padding-left:20px}
-  .hint-ph{left:20px;font-size:16px}
-  .field input{font-size:16px;padding:13px 0}
-  .field .go{padding:13px 18px}
-  .stage-box{gap:12px}
-}
+@media (max-width:600px){.hint-ph,.field input{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}.rv{opacity:1;transform:none;filter:none}}
 </style>
 </head>
@@ -403,7 +420,7 @@ h1 .soft{color:var(--faint)}
           <span class="pill" aria-hidden="true"></span>
           <button role="tab" aria-selected="true" data-scene="ask">Ask</button>
           <button role="tab" aria-selected="false" data-scene="share">Share</button>
-          <button role="tab" aria-selected="false" data-scene="today">Question of the day</button>
+          <button role="tab" aria-selected="false" data-scene="today"><span class="long">Question of the day</span><span class="short">Today</span></button>
         </div>
       </div>
     </main>

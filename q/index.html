@@ -22,6 +22,7 @@
   --ease:cubic-bezier(.22,.9,.24,1);--spring:cubic-bezier(.34,1.36,.5,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.11) .8px,transparent .9px);background-size:16px 16px;
@@ -97,6 +98,7 @@ h1{margin-top:10px;max-width:900px;font-size:56px;font-weight:500;line-height:1.
 .msg .row{display:flex;gap:10px;justify-content:center;margin-top:28px}
 .ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(0,0,0,.06);font-size:14px;font-weight:500}
 
+@media (max-width:600px){.mark{width:20px;height:20px}.word{font-size:18px}.cta{padding:0 16px;font-size:14px}}
 [hidden]{display:none!important}
 @media (pointer:coarse){.foot button{min-height:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
