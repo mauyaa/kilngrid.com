@@ -20,7 +20,7 @@
   --band:#EAE6DF;
   --ink:#111111;
   --muted:#5F5C57;
-  --line:rgba(17,17,17,.07);
+  --line:rgba(17,17,17,.035);
   --top:#BEBAB3;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -53,11 +53,11 @@ main{
 main::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:
-    linear-gradient(var(--line) 1px,transparent 1px) 0 0/clamp(28px,4.6vw,44px) clamp(28px,4.6vw,44px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/clamp(28px,4.6vw,44px) clamp(28px,4.6vw,44px),
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/clamp(48px,7vw,72px) clamp(48px,7vw,72px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/clamp(48px,7vw,72px) clamp(48px,7vw,72px),
     linear-gradient(180deg,var(--top) 0%,var(--paper) 78%);
-  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
-          mask-image:linear-gradient(180deg,#000 0%,#000 72%,transparent 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 92%);
+          mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 92%);
 }
 main::after{content:"";position:absolute;inset:auto 0 0 0;height:28%;background:var(--paper);z-index:-1}
 .hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
